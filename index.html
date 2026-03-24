@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FairAssist</title>
+
+    <style>
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: 32px; }
+        p { color: #9ca3af; }
+
+        .section {
+            background: #111;
+            border: 1px solid #27272a;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 8px 14px;
+            margin: 6px;
+            border-radius: 999px;
+            background: #18181b;
+            border: 1px solid #27272a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chip:hover { background: #27272a; }
+
+        .chip.selected {
+            background: #22c55e;
+            color: black;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #27272a;
+            background: #18181b;
+            color: white;
+            margin: 6px;
+            width: 100px;
+        }
+
+        button {
+            background: #22c55e;
+            color: black;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover { background: #16a34a; }
+
+        .card {
+            background: #111;
+            border: 1px solid #27272a;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 16px;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #27272a;
+            border-radius: 8px;
+            margin-right: 5px;
+            font-size: 12px;
+        }
+
+        .progress {
+            background: #27272a;
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background: #22c55e;
+        }
+        .question {
+    margin: 15px 0;
+    text-align: left;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+    </style>
+</head>
+
+<body>
+
+<h1>🚀 FairAssist</h1>
+<p>Select up to 5 interests</p>
+
+<div class="section">
+    <div id="interests"></div>
+</div>
+
+<div class="section">
+    <h3>RAISEC</h3>
+
+    <div class="question">
+        <p>🔧 I enjoy working with tools, machines, or physical equipment.</p>
+        <input type="range" min="0" max="5" value="2" id="R1">
+    </div>
+
+    <div class="question">
+        <p>🔧 I prefer building or fixing things rather than working with ideas.</p>
+        <input type="range" min="0" max="5" value="2" id="R2">
+    </div>
+
+    <div class="question">
+        <p>🔬 I enjoy solving complex logical problems.</p>
+        <input type="range" min="0" max="5" value="2" id="I1">
+    </div>
+
+    <div class="question">
+        <p>🔬 I like analyzing data or understanding systems.</p>
+        <input type="range" min="0" max="5" value="2" id="I2">
+    </div>
+
+    <div class="question">
+        <p>🎨 I enjoy creative activities like design or writing.</p>
+        <input type="range" min="0" max="5" value="2" id="A1">
+    </div>
+
+    <div class="question">
+        <p>🎨 I prefer freedom over structured tasks.</p>
+        <input type="range" min="0" max="5" value="2" id="A2">
+    </div>
+
+    <div class="question">
+        <p>🤝 I enjoy helping others grow or solve problems.</p>
+        <input type="range" min="0" max="5" value="2" id="S1">
+    </div>
+
+    <div class="question">
+        <p>🤝 I feel comfortable teaching or guiding people.</p>
+        <input type="range" min="0" max="5" value="2" id="S2">
+    </div>
+
+    <div class="question">
+        <p>💼 I enjoy leading or influencing others.</p>
+        <input type="range" min="0" max="5" value="2" id="E1">
+    </div>
+
+    <div class="question">
+        <p>💼 I am interested in business or entrepreneurship.</p>
+        <input type="range" min="0" max="5" value="2" id="E2">
+    </div>
+
+    <div class="question">
+        <p>📊 I prefer structured, organized work.</p>
+        <input type="range" min="0" max="5" value="2" id="C1">
+    </div>
+
+    <div class="question">
+        <p>📊 I like working with data, records, or numbers.</p>
+        <input type="range" min="0" max="5" value="2" id="C2">
+    </div>
+</div>
+
+
+<div class="section">
+    <h3>Influence</h3>
+    <select id="influence">
+        <option value="">None</option>
+        <option value="parents">Parents</option>
+        <option value="friends">Friends</option>
+        <option value="social_media">Social Media</option>
+    </select>
+</div>
+
+<button onclick="analyze()">Analyze Career</button>
+
+<div id="results"></div>
+
+<script>
+// ✅ KEEP OR MODIFY THIS AS YOU WANT
+const categories = [
+
+    {
+        title: "Technology",
+        options: [
+            "Software Development",
+            "Web Development",
+            "Data Science",
+            "Artificial Intelligence",
+            "Cybersecurity",
+            "Cloud Computing",
+            "Game Development"
+        ]
+    },
+
+    {
+        title: "Creative",
+        options: [
+            "Graphic Design",
+            "UI Design",
+            "Video Editing",
+            "Content Creation",
+            "Writing",
+            "Photography"
+        ]
+    },
+
+    {
+        title: "Business & Finance",
+        options: [
+            "Entrepreneurship",
+            "Marketing",
+            "Finance",
+            "Sales",
+            "Product Management",
+            "Investing"
+        ]
+    },
+
+    {
+        title: "Social & Communication",
+        options: [
+            "Psychology",
+            "Teaching",
+            "Public Speaking",
+            "Counseling"
+        ]
+    },
+
+    {
+        title: "Health & Medical",
+        options: [
+            "Healthcare",
+            "Fitness",
+            "Nutrition",
+            "Sports"
+        ]
+    },
+
+    {
+        title: "Engineering & Technical",
+        options: [
+            "Mechanical Work",
+            "Electrical Work",
+            "Construction",
+            "Automobile"
+        ]
+    },
+
+    {
+        title: "General Skills",
+        options: [
+            "Problem Solving",
+            "Leadership",
+            "Communication",
+            "Creativity"
+        ]
+    }
+];
+
+let selectedSkills = [];
+
+function renderChips() {
+    const container = document.getElementById("interests");
+    container.innerHTML = "";
+
+    categories.forEach(cat => {
+        const div = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.innerText = cat.title;
+        div.appendChild(title);
+
+        cat.options.forEach(option => {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.innerText = option;
+
+            chip.onclick = () => toggleChip(chip, option);
+
+            div.appendChild(chip);
+        });
+
+        container.appendChild(div);
+    });
+}
+
+function toggleChip(chip, value) {
+    if (selectedSkills.includes(value)) {
+        selectedSkills = selectedSkills.filter(v => v !== value);
+        chip.classList.remove("selected");
+    } else {
+        if (selectedSkills.length >= 5) {
+            alert("Max 5 interests allowed");
+            return;
+        }
+        selectedSkills.push(value);
+        chip.classList.add("selected");
+    }
+}
+
+async function analyze() {
+    const btn = document.querySelector("button");
+    btn.innerText = "Analyzing...";
+    btn.disabled = true;
+
+ function getScore(a, b) {
+    return ((a + b) / 2) / 5; // normalize to 0–1
+}
+
+const R = getScore(
+    parseFloat(document.getElementById("R1").value),
+    parseFloat(document.getElementById("R2").value)
+);
+
+const I = getScore(
+    parseFloat(document.getElementById("I1").value),
+    parseFloat(document.getElementById("I2").value)
+);
+
+const A = getScore(
+    parseFloat(document.getElementById("A1").value),
+    parseFloat(document.getElementById("A2").value)
+);
+
+const S = getScore(
+    parseFloat(document.getElementById("S1").value),
+    parseFloat(document.getElementById("S2").value)
+);
+
+const E = getScore(
+    parseFloat(document.getElementById("E1").value),
+    parseFloat(document.getElementById("E2").value)
+);
+
+const C = getScore(
+    parseFloat(document.getElementById("C1").value),
+    parseFloat(document.getElementById("C2").value)
+);
+
+    const influence = document.getElementById("influence").value;
+
+    const data = {
+        interests: selectedSkills,
+        personality: { R, I, A, S, E, C },
+        influence: influence ? [influence] : []
+    };
+
+    try {
+        const response = await fetch("http://localhost:8000/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        console.log(result);
+
+        displayResults(result.results);
+
+    } catch (err) {
+        console.error(err);
+        alert("Error connecting to backend");
+    }
+
+    btn.innerText = "Analyze Career";
+    btn.disabled = false;
+}
+
+function displayResults(results) {
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    results.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h2>${r.career}</h2>
+
+            <div>
+                <span class="badge">${r.category}</span>
+                <span class="badge">${r.difficulty}</span>
+                <span class="badge">${r.confidence}</span>
+            </div>
+
+            <p><b>Score:</b> ${r.score}</p>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:${Math.min(r.score * 6, 100)}%"></div>
+            </div>
+
+            <p><b>Why this fits:</b><br>${r.reason}</p>
+
+            <p><b>Readiness:</b> ${r.skill_gap.readiness}</p>
+            <p><b>Missing Skills:</b> ${r.skill_gap.missing_skills.join(", ")}</p>
+
+            <p><b>Roadmap:</b><br>
+                ${r.roadmap.map(step => 
+                    `<b>${step.phase}</b>: ${step.step}`
+                ).join("<br>")}
+            </p>
+
+            <p><b>Simulation:</b><br>
+                Success: ${r.simulation.success_probability}<br>
+                Stress: ${r.simulation.stress_level}<br>
+                Growth: ${r.simulation.growth_potential}
+            </p>
+
+            <p><b>Bias:</b> ${r.bias.join(", ")}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+renderChips();
+</script>
+
+</body>
+</html>
